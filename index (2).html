@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidemark Accounting | Accounting and tax for South African businesses</title>
+<meta name="description" content="Accounting, tax, payroll, compliance and advisory services for South African businesses.">
+<meta property="og:title" content="Tidemark Accounting">
+<meta property="og:description" content="Accounting, tax and advisory for South African businesses.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--alt:#eef3f4;--ink:#2b3038;--head:#102a43;--line:#cfdadd;--teal:#276e69;--navy:#102a43}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14202c;--alt:#1b2a38;--ink:#d8dee4;--head:#fff;--line:#34475a;--teal:#7cc4bd;--navy:#0c1d30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif}
+h1,h2,h3{color:var(--head);line-height:1.15;margin:0 0 .6em;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800}h2{font-size:clamp(1.5rem,3vw,2.2rem)}h3{font-size:1.1rem}
+a{color:var(--teal)}p{max-width:68ch}
+.w{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:56px 0}.alt{background:var(--alt)}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header .w{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:14px}
+.brand{font-weight:800;font-size:1.25rem;color:var(--head);text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+nav a{color:var(--ink);text-decoration:none;font-size:.93rem}
+nav a[aria-current]{color:var(--teal);text-decoration:underline;text-underline-offset:6px}
+#menu{display:none}
+@media(max-width:900px){#menu{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}}
+.btn,button{display:inline-block;background:#276e69;color:#fff;border:1px solid #276e69;border-radius:4px;padding:11px 20px;font:600 .95rem Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.ghost{background:transparent;color:inherit;border-color:currentColor}
+:focus-visible{outline:3px solid #d9a441;outline-offset:2px}
+.hero{background:var(--navy);color:#dbe6ee;padding:72px 0}.hero h1{color:#fff}
+.two{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.ledger{background:#fff;color:#2b3038;border-radius:4px;padding:20px 24px;box-shadow:0 24px 48px #0006}
+.ledger div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #cfdadd;padding:12px 0}
+.ledger div:last-child{border-bottom:3px double #102a43}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{border-top:3px solid var(--teal);background:var(--bg);padding:20px;box-shadow:0 2px 14px #102a4314}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:12px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:600;cursor:pointer}
+label{display:block;font-weight:600;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=checkbox]{display:inline;width:auto;margin-right:8px}
+.hp{position:absolute;left:-9999px}
+footer{background:var(--navy);color:#c8d5df;padding:40px 0}footer a{color:#fff;margin-right:16px;display:inline-block}
+#cookie{position:fixed;bottom:12px;left:12px;right:12px;max-width:620px;margin:auto;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 32px #0005;padding:18px;z-index:9}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="hp" href="#main">Skip to content</a>
+<header><div class="w"><a class="brand" href="#home">Tidemark Accounting</a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"></nav></div></header>
+<main id="main" tabindex="-1"></main>
+<footer><div class="w"><p><strong>Tidemark Accounting</strong><br>Accounting and advisory for South African businesses.</p>
+<p id="legal"></p><button class="ghost" id="prefs">Cookie settings</button></div></footer>
+<div id="cookie" role="dialog" aria-label="Cookie preferences" hidden>
+<p>We use essential storage to remember your choice. Analytics stays off unless you allow it.</p>
+<label><input type="checkbox" checked disabled>Essential</label>
+<label><input type="checkbox" id="an">Analytics</label>
+<button data-c="all">Accept all</button> <button data-c="none">Reject optional</button> <button data-c="save">Save my choice</button>
+</div>
+<script>
+/* EDIT THESE */
+const CONFIG={email:"hello@example.co.za",phone:"+27 00 000 0000",address:"Street address, City, South Africa",
+endpoint:"" /* e.g. your Formspree URL. Empty = opens the visitor's email app */};
+/* Add dates only after checking sars.gov.za. Format: ["2027-01-31","What is due"]. Past dates hide themselves. */
+const DEADLINES=[];
+const UPDATES=[]; /* ["Title","Short summary","https://official-source"] */
+const TEAM=[["Name Surname","Managing partner"],["Name Surname","Tax lead"],["Name Surname","Accounting lead"],["Name Surname","Payroll and compliance"]];
+
+const h=(t,p="")=>`<h${t>1?3:1}>${p}</h${t>1?3:1}>`;
+const sec=(body,alt)=>`<section class="${alt?"alt":""}"><div class="w">${body}</div></section>`;
+const cards=a=>`<div class="grid">${a.map(([t,d])=>`<article class="card"><h3>${t}</h3><p>${d}</p></article>`).join("")}</div>`;
+const head=(t,s)=>`<section class="hero"><div class="w"><h1>${t}</h1><p>${s}</p></div></section>`;
+const cta=sec(`<h2>Bring us your books, your deadline or your question</h2><a class="btn" href="#contact">Book a consultation</a>`,1);
+
+const SERVICES=[
+["Accounting","Bookkeeping, monthly management accounts, annual financial statements, cash-flow forecasts and cloud software setup."],
+["Audit and assurance","Independent reviews, internal control checks and audit preparation. Statutory audits must be signed by an IRBA-registered auditor."],
+["Taxation","Company and personal income tax, provisional tax, VAT, PAYE, SARS correspondence and dispute support."],
+["Payroll","Payslips, EMP201 and EMP501 submissions, UIF, SDL and Compensation Fund returns."],
+["Business compliance","CIPC registrations and annual returns, beneficial ownership filings, B-BBEE affidavit support and POPIA readiness."],
+["Administration and advisory","Company secretarial work, record keeping, budgeting, pricing and growth planning."]];
+const FAQ=[
+["What should I bring to a first meeting?","Recent bank statements, your latest financial statements, your company registration details and any SARS letters."],
+["Can you take over from another accountant?","Yes. We request the handover records and check for outstanding submissions first."],
+["How are fees set?","Fees depend on the scope and volume of work. You get a written quote before we start."],
+["Do I need to register for VAT?","It depends on your turnover. Thresholds can change, so we check the current SARS figure with you."],
+["Can we work remotely?","Yes. Documents can be shared online and meetings held by video."]];
+const faq=()=>FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+const compare=`<h2>What changes when your accountant plans ahead</h2><div class="scroll"><table><tr><th>Area</th><th>Year-end-only service</th><th>Our approach</th></tr>
+<tr><td>Numbers</td><td>Seen months later</td><td>Monthly reports you can act on</td></tr><tr><td>Deadlines</td><td>Chased at the last minute</td><td>Tracked on a shared calendar</td></tr><tr><td>Advice</td><td>When something goes wrong</td><td>Scheduled reviews during the year</td></tr></table></div>`;
+const list=(a,empty,f)=>a.length?a.map(f).join(""):`<p>${empty}</p>`;
+
+const PAGES={
+home:["Home",()=>`<section class="hero"><div class="w two"><div><h1>Know where your business stands before the deadline does</h1><p>Accounting, tax and advisory for South African businesses that want clear numbers and fewer surprises.</p><a class="btn" href="#contact">Book a consultation</a> <a class="btn ghost" href="#services">See our services</a></div>
+<div class="ledger" aria-label="How a year with us runs"><h3 style="color:#102a43">Your year with us</h3><div><b>Every month</b><span>Books and payroll</span></div><div><b>Every quarter</b><span>Performance review</span></div><div><b>Twice a year</b><span>Provisional tax planning</span></div><div><b>Year end</b><span>Financial statements</span></div></div></div></section>`+sec(`<h2>How we help</h2>${cards(SERVICES.slice(0,3))}<p><a href="#services">All six service areas</a></p>`)+sec(compare,1)+sec(`<h2>Common questions</h2>${faq()}`)+cta],
+about:["About",()=>head("Careful work, explained plainly","We pair traditional accounting discipline with advice you can understand.")+sec(cards([["Our history","[Add your founding year, founders and key milestones.]"],["Our mission","To keep our clients compliant, informed and able to plan with confidence."],["Our vision","To be a trusted long-term adviser to South African businesses."],["Our values","Accuracy, confidentiality, plain language and keeping our word on dates."]]))+sec(`<h2>Professional standing</h2><p>[List only memberships and registrations you actually hold, such as SAICA, SAIPA, SAIT or IRBA, with numbers.]</p>`,1)+cta],
+services:["Services",()=>head("Services","Choose one service or hand us the whole back office.")+sec(cards(SERVICES))+cta],
+industries:["Industries",()=>head("Who we work with","Different businesses carry different risks.")+sec(cards([["Retail and hospitality","Stock control, daily cash and VAT."],["Construction","Job costing, subcontractors and compliance documents."],["Professional practices","Billing, drawings and provisional tax."],["Non-profits","Fund accounting and donor reporting."],["Start-ups","Registration, systems and a first budget."],["Agriculture","Seasonal cash flow and asset records."]]))+cta],
+team:["Team",()=>head("Our team","The people responsible for your work.")+sec(`<div class="grid">${TEAM.map(([n,r])=>`<article class="card"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#276e69" opacity=".25"/><circle cx="36" cy="28" r="12" fill="#276e69"/><path d="M14 62q22-32 44 0" fill="#276e69"/></svg><h3>${n}</h3><p>${r}<br>[Qualifications and short biography]</p></article>`).join("")}</div>`)+cta],
+resources:["Tax dates",()=>head("Tax dates and financial updates","Always confirm dates with SARS or CIPC before acting.")+sec(`<h2>Upcoming deadlines</h2>${list(DEADLINES.filter(d=>new Date(d[0]+"T23:59:59")>=new Date()).sort(),'Ask us for your deadline calendar, or check <a href="https://www.sars.gov.za" rel="noopener" target="_blank">SARS</a>.',d=>`<p><b>${d[0]}</b> ${d[1]}</p>`)}<h2>Updates</h2>${list(UPDATES,"No updates published at the moment.",u=>`<h3><a href="${u[2]}">${u[0]}</a></h3><p>${u[1]}</p>`)}`)+cta],
+testimonials:["Client stories",()=>head("Client stories","Feedback published with each client's permission.")+sec(cards([1,2,3].map(n=>["Client story "+n,"[Placeholder. Add a real, approved quote, name and business.]"])))+cta],
+faq:["FAQ",()=>head("Questions","Short answers before we meet.")+sec(faq())+cta],
+careers:["Careers",()=>head("Careers","Training contracts and accounting roles.")+sec(`<h2>Open positions</h2><p>No roles are listed right now. You can send a short introduction through our <a href="#contact">contact form</a>.</p>`)],
+contact:["Contact",()=>head("Talk to us","Tell us what you need and we will reply to arrange a time.")+sec(`<div class="two"><form id="f" novalidate><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label><label>Service<select name="service">${SERVICES.map(s=>`<option>${s[0]}</option>`).join("")}</select></label><label>Message<textarea name="message" rows="5" required></textarea></label><input class="hp" name="_gotcha" tabindex="-1" aria-hidden="true"><label><input type="checkbox" required>I agree that my details may be used to answer this enquiry (<a href="#privacy">privacy notice</a>).</label><button>Send enquiry</button><p id="st" role="status"></p></form><address><h3>Office</h3><p>${CONFIG.address}<br><a href="tel:${CONFIG.phone.replace(/ /g,"")}">${CONFIG.phone}</a><br><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></p></address></div>`)]
+};
+const LEGAL={
+privacy:["Privacy notice",[["Responsible party","Tidemark Accounting [legal name, registration number], of [address], is responsible for your personal information. Information Officer: [name, email]."],["What we collect","Contact details, enquiry content, and, for clients, identity, financial, tax and payroll records."],["Why and on what basis","To answer enquiries, perform our engagement, meet legal duties and protect legitimate interests, or with your consent, under the Protection of Personal Information Act (POPIA)."],["Sharing and transfers","With SARS, CIPC and other authorities where required, and with service providers bound by confidentiality. Transfers outside South Africa follow section 72 of POPIA."],["Retention and security","We keep records for as long as law or the engagement requires and apply reasonable technical and organisational safeguards. We notify you and the Information Regulator of compromises as POPIA requires."],["Your rights","You may request access, correction or deletion, object to processing, withdraw consent, and complain to the Information Regulator."]]],
+terms:["Website terms of use",[["Acceptance","Using this site means you accept these terms."],["No advice or engagement","Content is general information. A client relationship starts only with a signed engagement letter."],["Accuracy","We aim to keep content current but do not guarantee it. Confirm deadlines and thresholds with official sources."],["Intellectual property","Site content belongs to the firm and may not be republished without permission."],["Acceptable use","Do not disrupt the site, attempt unauthorised access or submit unlawful material."],["Liability","To the extent the law allows, including the Consumer Protection Act, we are not liable for loss arising from reliance on the site."],["Law and contact",`South African law applies. Questions: ${CONFIG.email}.`]]],
+cookies:["Cookie policy",[["What we store","One essential browser entry records your cookie choice."],["Analytics","None is installed by default. If added, it loads only after you allow it."],["Third parties","The page loads its font from Google Fonts, so Google receives your IP address."],["Changing your choice","Use Cookie settings in the footer, or clear your browser storage."]]],
+disclaimer:["Disclaimer and PAIA",[["General information","Nothing on this site is tax, legal, accounting or investment advice for your circumstances."],["External links","We are not responsible for other websites."],["Access to information","Requests under the Promotion of Access to Information Act go to the Information Officer. [Link your PAIA manual and describe fees and forms.]"]]]
+};
+for(const [k,[t,s]] of Object.entries(LEGAL))PAGES[k]=[t,()=>head(t,"Template: have a South African attorney review and complete it before publishing.")+sec(s.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join("")+"<p>Last reviewed: [date]</p>")];
+
+const $=q=>document.querySelector(q),main=$("#main"),nav=$("#nav");
+const link=k=>`<a href="#${k}">${PAGES[k][0]}</a>`;
+nav.innerHTML=Object.keys(PAGES).slice(0,10).map(link).join("");
+$("#legal").innerHTML=Object.keys(LEGAL).map(link).join("");
+function route(){
+ let k=location.hash.slice(1);if(k==="main")return;if(!PAGES[k])k="home";
+ main.innerHTML=PAGES[k][1]();
+ document.title=(k==="home"?"Accounting and tax for South African businesses":PAGES[k][0])+" | Tidemark Accounting";
+ nav.querySelectorAll("a").forEach(a=>a.hash==="#"+k?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ nav.classList.remove("open");$("#menu").setAttribute("aria-expanded",false);scrollTo(0,0);
+ if($("#f"))$("#f").onsubmit=send;
+}
+async function send(e){
+ e.preventDefault();const f=e.target,st=$("#st");
+ if(!f.checkValidity()){st.textContent="Complete name, a valid email, message and the consent box.";f.querySelector(":invalid").focus();return}
+ const d=new FormData(f);if(d.get("_gotcha"))return;
+ if(!CONFIG.endpoint){
+  location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent("Enquiry: "+d.get("service"))}&body=${encodeURIComponent(`${d.get("message")}\n\n${d.get("name")}\n${d.get("email")}\n${d.get("phone")}`)}`;
+  st.textContent="Your email app should open. Press send there to deliver the enquiry.";return}
+ st.textContent="Sending…";
+ try{const r=await fetch(CONFIG.endpoint,{method:"POST",body:d,headers:{Accept:"application/json"}});if(!r.ok)throw 0;f.reset();st.textContent="Enquiry sent. We will reply by email."}
+ catch{st.textContent="The enquiry was not sent. Try again or email "+CONFIG.email+"."}
+}
+$("#menu").onclick=e=>e.target.setAttribute("aria-expanded",nav.classList.toggle("open"));
+const get=()=>{try{return localStorage.getItem("consent")}catch{return null}};
+function analytics(){/* load your analytics script here; runs only with consent */}
+$("#cookie").onclick=e=>{const c=e.target.dataset.c;if(!c)return;const ok=c==="all"||(c==="save"&&$("#an").checked);try{localStorage.setItem("consent",ok?"all":"essential")}catch{}$("#cookie").hidden=true;if(ok)analytics()};
+$("#prefs").onclick=()=>{$("#an").checked=get()==="all";$("#cookie").hidden=false};
+if(!get())$("#cookie").hidden=false;else if(get()==="all")analytics();
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
