@@ -73,14 +73,3 @@ footer{background:var(--navy);color:#c8d5df;padding:40px 0}footer a{color:#fff;m
 
 .brand{display:flex;align-items:center;gap:10px}.brand img{height:44px;width:auto;border-radius:4px}
 .logo{width:220px;height:auto;border-radius:4px}
-/* Phones and tablets: Menu button stays on the same row as the logo */
-.brand img{flex:none}
-@media(max-width:900px){
-header .w{gap:0 12px}
-.brand{flex:1;min-width:0;font-size:clamp(.95rem,4.4vw,1.25rem);line-height:1.25}
-#menu{flex:none;padding:9px 16px}
-nav{gap:0;max-height:calc(100vh - 90px);overflow-y:auto}
-nav.open{margin-top:12px}
-nav a{padding:12px 4px;font-size:1rem;border-top:1px solid var(--line)}
-}
-@media(max-width:380px){header .w{padding-inline:14px}.brand{gap:8px}.brand img{height:36px}}
