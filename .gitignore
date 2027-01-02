@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+*.bak
+*.sql
+*.zip
+*.map
+.DS_Store
